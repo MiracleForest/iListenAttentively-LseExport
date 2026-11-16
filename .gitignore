@@ -554,3 +554,4 @@ fabric.properties
 /.idea/
 /.vscode/
 /bin/
+/src/adapt/Internal.h

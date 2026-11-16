@@ -82,7 +82,9 @@ private:
     LLAPI void printStr(LogLevel, std::string&&) const noexcept;
 
 public:
-    void       operator()(LogLevel level, std::string&& str) const noexcept { printStr(level, std::move(str)); }
+    void operator()(LogLevel level, std::string&& str) const noexcept {
+        if (shouldLog(level)) printStr(level, std::move(str));
+    }
     LLAPI bool shouldLog(LogLevel level) const noexcept;
 };
 } // namespace io
